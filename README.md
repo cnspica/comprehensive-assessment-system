@@ -16,6 +16,19 @@
 - 表单数据保存在当前浏览器 `localStorage`；无服务端写入。
 - 对评分、未完成项、风险提示与区间边界的自动化测试。
 
+## 一键部署（Docker）
+
+仓库已提供 Dockerfile、Compose 配置与部署脚本，克隆后可一键启动：
+
+```bash
+git clone https://github.com/cnspica/comprehensive-assessment-system.git
+cd comprehensive-assessment-system
+cp .env.example .env
+bash deploy.sh
+```
+
+Windows 用户执行 `deploy.bat`。默认访问 <http://localhost:4173>。详见 [一键部署指南](DEPLOYMENT.md)。
+
 ## 本地运行
 
 需要 Node.js 18 或更高版本；无需安装第三方依赖。
@@ -71,6 +84,19 @@ An open-source prototype for comprehensive resident assessments, risk prompts, a
 - Draft editing, demo review and confirmation flow, and printing or saving confirmed demo reports as PDF.
 - Form data is stored in this browser’s `localStorage`; nothing is sent to a server.
 - Automated tests for scoring, incomplete inputs, risk prompts, and assessment completion.
+
+## One-click deployment (Docker)
+
+The repository ships a Dockerfile, Compose configuration and deploy scripts:
+
+```bash
+git clone https://github.com/cnspica/comprehensive-assessment-system.git
+cd comprehensive-assessment-system
+cp .env.example .env
+bash deploy.sh
+```
+
+Windows users can run `deploy.bat`. Open <http://localhost:4173> by default. See the [deployment guide](DEPLOYMENT.md) for details.
 
 ## Run locally
 
