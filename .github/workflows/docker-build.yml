@@ -1,0 +1,47 @@
+name: Docker Build and Smoke Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    name: Test, build and smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Validate compose config
+        run: docker compose config --quiet
+
+      - name: Build image
+        run: docker build -t cas-ci .
+
+      - name: Start container
+        run: docker run -d --rm -p 4173:4173 --name cas-ci cas-ci
+
+      - name: Smoke test
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4173/ | grep -q "安护评估"; then
+              echo " Smoke test passed"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Smoke test failed" >&2
+          exit 1
+
+      - name: Cleanup
+        if: always()
+        run: docker stop cas-ci >/dev/null 2>&1 || true
